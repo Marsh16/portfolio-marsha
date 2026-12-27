@@ -122,7 +122,16 @@ function createParagraph({ children }: TextProps) {
     );
 };
 
+function createPre({ children }: { children: ReactNode }) {
+    return (
+        <pre style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', margin: 'var(--static-space-12) 0'}}>
+            {children}
+        </pre>
+    );
+}
+
 const components = {
+    pre: createPre as any,
     p: createParagraph as any,
     h1: createHeading(1) as any,
     h2: createHeading(2) as any,

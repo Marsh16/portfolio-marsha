@@ -19,11 +19,11 @@ export function Achievements({ locale }: AchievementsProps) {
     ];
 
     const categoryDescriptions = {
-        'Certifications': 'Professional certifications and technical credentials',
-        'Courses & Training': 'Completed courses, bootcamps, and training programs',
-        'Competitions': 'Programming contests, hackathons, and competitive achievements',
-        'Awards & Recognition': 'Academic honors, scholarships, and recognition awards',
-        'Publications': 'Research papers, articles, and published work'
+        'Certifications': 'Programming, iOS and AI',
+        'Courses & Training': 'Bootcamps and training',
+        'Competitions': 'Hackathons and design contests',
+        'Awards & Recognition': 'Academic awards',
+        'Publications': 'Peer-reviewed research'
     };
 
     const categoryIcons = {

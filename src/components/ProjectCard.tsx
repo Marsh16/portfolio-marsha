@@ -11,6 +11,7 @@ interface ProjectCardProps {
     content: string;
     description: string;
     avatars: { src: string }[];
+    compact?: boolean;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -19,7 +20,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     title,
     content,
     description,
-    avatars
+    avatars,
+    compact = false
 }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -100,11 +102,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </Flex>
             )}
             <Flex
+                direction={compact ? "column" : "row"}
                 mobileDirection="column"
-                fillWidth paddingX="s" paddingTop="12" paddingBottom="24" gap="l">
+                fillWidth paddingX="s" paddingTop="12" paddingBottom="24" gap={compact ? "12" : "l"}>
                 {title && (
                     <Flex
-                        flex={5}>
+                        flex={compact ? undefined : 5}>
                         <Heading
                             as="h2"
                             wrap="balance"
@@ -115,7 +118,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 )}
                 {(avatars?.length > 0 || description?.trim() || content?.trim()) && (
                     <Flex
-                        flex={7} direction="column"
+                        flex={compact ? undefined : 7} direction="column"
                         gap="16">
                         {avatars?.length > 0 && (
                             <AvatarGroup

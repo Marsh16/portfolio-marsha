@@ -1,89 +1,35 @@
-# **Build your portfolio with Once UI's Magic Portfolio**
+# portfolio-marsha
 
-View the [demo here](https://demo.magic-portfolio.com).
+My portfolio: projects, articles, experience and achievements. Live at https://portfolio-marsha.vercel.app.
 
-![Magic Portfolio](public/images/cover.png)
+Built with Next.js and the [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) template by Once UI.
 
+## Run it
 
-# **Getting started**
-
-Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js v18.17+.
-
-**1. Clone the repository**
-```
-git clone https://github.com/once-ui-system/magic-portfolio.git
-```
-
-**2. Install dependencies**
-```
+```sh
 npm install
-```
-
-**3. Run dev server**
-```
 npm run dev
 ```
 
-**4. Edit config**
-```
-src/app/resources/config
-```
+Then open http://localhost:3000. Before you push, run `npm run build`.
 
-**5. Edit content**
-```
-src/app/resources/content (or content-i18n for localization)
-```
+## Change the content
 
-**6. Create blog posts / projects**
-```
-Add a new .mdx file to src/app/[locale]/blog/posts or src/app/[locale]/work/projects
-```
+| What | Where |
+|---|---|
+| Home, About and Achievements | `src/app/resources/content.js` |
+| Page switches, theme and time zone | `src/app/resources/config.js` |
+| Projects | One `.mdx` file each in `src/app/[locale]/work/projects/en` |
+| Articles | One `.mdx` file each in `src/app/[locale]/blog/posts/en` |
+| Pictures | `public/images` |
 
-# **Features**
+- `featured: true` in a project shows it on Home. The Work page groups projects by `tag`.
+- Translation is off (`i18n` in `config.js`), but the browser still receives `messages/en.json`. Keep private details out of it.
 
-## **Once UI**
-- All tokens, components & features of [Once UI](https://once-ui.com)
+## Publish
 
-## **SEO**
-- Automatic open-graph and X image generation with next/og
-- Automatic schema and metadata generation based on the content file
+Vercel makes a preview for every branch and publishes `main`. It refuses to deploy `next-mdx-remote` 5 because of CVE-2026-0969, so stay on version 6 or newer.
 
-## **Design**
-- Responsive layout optimized for all screen sizes
-- Timeless design without heavy animations and motion
-- Endless customization options through [data attributes](https://once-ui.com/docs/theming)
+## License
 
-## **Content**
-- Render sections conditionally based on the content file
-- Enable or disable pages for blog, work, gallery and about / CV
-- Generate and display social links automatically
-- Set up password protection for URLs
-
-## **Localization (NEW)**
-- Magic Portfolio now supports localization with the next-intl library
-- See more info in resources/config.js
-
-# **Authors**
-
-Connect with us on Threads or LinkedIn.
-
-Lorant Toth: [Threads](https://www.threads.net/@lorant.one), [LinkedIn](https://www.linkedin.com/in/tothlorant/)  
-Zsofia Komaromi: [Threads](https://www.threads.net/@zsofia_kom), [LinkedIn](https://www.linkedin.com/in/zsofiakomaromi/)
-
-Localization added by [François Hernandez](https://github.com/francoishernandez)
-
-# **Get involved**
-
-- Join the [Design Engineers Club on Discord](https://discord.com/invite/5EyAQ4eNdS) and share your portfolio with us!
-- Report a [bug](https://github.com/once-ui-system/magic-portfolio/issues/new?labels=bug&template=bug_report.md).
-
-# **License**
-
-Distributed under the CC BY-NC 4.0 License.
-- Commercial usage is not allowed.
-- Attribution is required.
-
-See `LICENSE.txt` for more information.
-
-# **Deploy with Vercel**
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&project-name=portfolio&repository-name=portfolio&redirect-url=https%3A%2F%2Fgithub.com%2Fonce-ui-system%2Fmagic-portfolio&demo-title=Magic%20Portfolio&demo-description=Showcase%20your%20designers%20or%20developer%20portfolio&demo-url=https%3A%2F%2Fdemo.magic-portfolio.com&demo-image=%2F%2Fraw.githubusercontent.com%2Fonce-ui-system%2Fmagic-portfolio%2Fmain%2Fpublic%2Fimages%2Fcover.png)
+The template is CC BY-NC 4.0: no commercial use, and credit Once UI. See `LICENSE`.
