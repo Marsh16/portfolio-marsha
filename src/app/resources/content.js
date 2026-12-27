@@ -7,7 +7,7 @@ const createContent = () => {
     },
     role: "Software Engineer & AI Developer",
     avatar: "/images/avatar.jpg",
-    location: "Asia/Jakarta",
+    location: "UTC",
     languages: ["English", "Bahasa"],
   };
 
@@ -37,18 +37,18 @@ const createContent = () => {
   const home = {
     label: "Home",
     title: `${person.name}'s Portfolio`,
-    description: "Marsha builds mobile apps, web apps and open source AI tools.",
-    headline: <>I build apps and AI tools that people actually use</>,
-    subline: <>I&apos;m Marsha, a software engineer in Surabaya. I work on client products at Techflouu, and make my own apps and open source tools.</>,
+    description: "Mobile apps, websites and open source tools by Marsha.",
+    headline: <>Hi, I&apos;m Marsha</>,
+    subline: <>I&apos;m a software engineer. I make mobile apps, websites and open source AI tools.</>,
   };
 
   const about = {
     label: "About",
     title: "About Me",
-    description: `Meet ${person.name}, a software engineer from Surabaya, Indonesia`,
+    description: `About ${person.name}, software engineer`,
     tableOfContent: {
       display: true,
-      subItems: true,
+      subItems: false,
     },
     avatar: {
       display: true,
@@ -60,43 +60,43 @@ const createContent = () => {
     intro: {
       display: true,
       title: "Introduction",
-      description: <>I like taking an idea all the way to something people can open and use. I have four apps on the App Store, a published paper on computer vision, and a growing set of open source AI tools. By day I build web and mobile products for clients.</>,
+      description: <>I like making small, useful things. At work I build web and mobile products. In my own time I make apps, share open source tools and write about what I learn.</>,
     },
     work: {
       display: true,
       title: "Work Experience",
       experiences: [
         {
-          company: "Techflouu",
-          timeframe: "August 2025 – Present",
+          company: "",
+          timeframe: "Aug 2025 – Present",
           role: "Full Stack Engineer",
-          achievements: ["I build web and mobile products for clients from start to finish, with NestJS, Next.js, React Native and PostgreSQL. I joined as an intern and became full time in October 2025."],
+          achievements: ["Building web and mobile products from start to finish with NestJS, Next.js, React Native and PostgreSQL. Started as an intern and became full time in October 2025."],
           images: [],
         },
         {
           company: "IBM SkillsBuild x Universitas Ciputra",
-          timeframe: "February 2025 – September 2025",
+          timeframe: "Feb 2025 – Sep 2025",
           role: "AI Developer",
           achievements: ["Built LeafsAI, which diagnoses mango leaf diseases from a photo and answers questions about them with IBM Watsonx."],
           images: [],
         },
         {
           company: "App Store Bootcamp",
-          timeframe: "March 2025 – August 2025",
+          timeframe: "Mar 2025 – Aug 2025",
           role: "iOS Developer",
           achievements: ["Improved BillBro with user feedback, better onboarding and App Store optimization."],
           images: [],
         },
         {
           company: "PT Salam Pacific Indonesia Lines",
-          timeframe: "February 2025 – August 2025",
+          timeframe: "Feb 2025 – Aug 2025",
           role: "AI Intern",
           achievements: ["Built document scanning for a Flutter app, a model that predicts logistics lead times, and an image classifier that retrains itself."],
           images: [],
         },
         {
           company: "Apple Developer Academy @ UC",
-          timeframe: "March 2024 – December 2024",
+          timeframe: "Mar 2024 – Dec 2024",
           role: "iOS Developer",
           achievements: ["Led development of ArchCalculator and BillBro, and released both on the App Store."],
           images: [
@@ -127,8 +127,8 @@ const createContent = () => {
           ],
         },
         {
-          company: "Universitas Ciputra Surabaya",
-          timeframe: "February 2023 – January 2024",
+          company: "Universitas Ciputra",
+          timeframe: "Feb 2023 – Jan 2024",
           role: "Teaching and Research Assistant",
           achievements: ["Taught programming and mobile development, helped create Bebras computational thinking modules, and built learning tools as an AI research intern."],
           images: [],
@@ -156,8 +156,8 @@ const createContent = () => {
       title: "Education",
       institutions: [
         {
-          name: "Universitas Ciputra Surabaya",
-          description: <>Informatics, GPA 3.85. Finished my thesis in the 7th semester and published research in a SINTA 4 journal.</>,
+          name: "Universitas Ciputra",
+          description: <>Informatics, GPA 3.85. Finished my thesis in the 7th semester and published research in a SINTA 3 journal.</>,
         },
       ],
     },
@@ -315,7 +315,7 @@ const createContent = () => {
       "Awards & Recognition": [
         {
           title: "Full Score Achievement of Red Carpet Night 2022",
-          organization: "School of Information Technology · Universitas Ciputra Surabaya",
+          organization: "School of Information Technology · Universitas Ciputra",
           date: "2022-02-25",
           description: "Awarded for a 4.0 GPA.",
           image: "/images/achievements/red-carpet-night-2022.jpg",
@@ -325,7 +325,7 @@ const createContent = () => {
       "Publications": [
         {
           title: "Implementation of DenseNet Architecture for Mango Leaf Disease Classification",
-          organization: "SINTA-4 Indexed Journal",
+          organization: "INSYST, SINTA 3 journal",
           date: "2024-10-30",
           description: "A model that classifies mango leaf diseases with 99.5% accuracy.",
           credentialUrl: "https://jurnal.stts.edu/index.php/INSYST/article/view/401",

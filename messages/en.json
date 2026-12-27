@@ -5,17 +5,17 @@
   "home": {
     "label": "Home",
     "title": "Marsha's Portfolio",
-    "description": "Portfolio website showcasing my work as a Software Engineer & AI Developer",
-    "headline": "Software Engineer focused on AI, iOS, and Scalable Tech Solutions",
-    "subline": "Hi, I'm Marsha — a Software Engineer passionate about building intelligent systems and user-centric apps. Currently a Software Engineer with real-world experience in AI, iOS, and full-stack development."
+    "description": "Mobile apps, websites and open source tools by Marsha.",
+    "headline": "Hi, I'm Marsha",
+    "subline": "I'm a software engineer. I make mobile apps, websites and open source AI tools."
   },
   "about": {
     "label": "About",
     "title": "About Me",
-    "description": "Meet Marsha, a Software Engineer from Surabaya, Indonesia",
+    "description": "About Marsha, software engineer",
     "intro": {
       "title": "Introduction",
-      "description": "I am a Surabaya-based developer with a strong foundation in software engineering, specializing in artificial intelligence, iOS development, and backend systems. I'm eager to join forward-thinking teams to create impactful, scalable, and human-centric tech solutions."
+      "description": "I like making small, useful things. At work I build web and mobile products. In my own time I make apps, share open source tools and write about what I learn."
     },
     "work": {
       "title": "Work Experience",
@@ -60,7 +60,7 @@
           "role": "Student Assistant - Bebras Module Assistant",
           "achievements": "Supported the creation and delivery of IT and computational thinking modules for the Bebras Indonesia initiative, reaching hundreds of students nationwide."
         },
-        "Universitas Ciputra Surabaya": {
+        "Universitas Ciputra": {
           "timeframe": "February 2023 - January 2024",
           "role": "Programming Assistant Lecturer",
           "achievements": "Mentored junior students in programming fundamentals, object-oriented design, and mobile app development through hands-on guidance and code reviews."
@@ -70,8 +70,8 @@
     "studies": {
       "title": "Education",
       "institutions": {
-        "Universitas Ciputra Surabaya": {
-          "description": "Student Union, Apple Developer Academy — Active in the Informatics Student Union (2022–2024), from member to coordinator. Served as Student Assistant for OOP and Mobile Development. Contributed to research projects, including a national Bebras initiative and interdisciplinary studies, with a SINTA-4 journal publication. Completed thesis early (7th semester). Interned at Apple Developer Academy (iOS), PT SPIL (AI), and UC Teaching & Learning Center. Graduated with a GPA of 3.85."
+        "Universitas Ciputra": {
+          "description": "Student Union, Apple Developer Academy — Active in the Informatics Student Union (2022–2024), from member to coordinator. Served as Student Assistant for OOP and Mobile Development. Contributed to research projects, including a national Bebras initiative and interdisciplinary studies, with a SINTA 3 journal publication. Completed thesis early (7th semester). Interned at Apple Developer Academy (iOS), PT SPIL (AI), and UC Teaching & Learning Center. Graduated with a GPA of 3.85."
         }
       }
     },
@@ -80,7 +80,7 @@
       "categories": {
         "Programming Languages": {
           "Python": {
-            "description": "Advanced proficiency in Python for AI/ML development. Built DenseNet model achieving 99.5% accuracy for mango leaf disease classification, published in SINTA-4 journal. Developed HealthSignal app using TensorFlow Lite, Random Forest, and Neural Networks for health prediction. Implemented data preprocessing with CLAHE and transfer learning techniques."
+            "description": "Advanced proficiency in Python for AI/ML development. Built DenseNet model achieving 99.5% accuracy for mango leaf disease classification, published in SINTA 3 journal. Developed HealthSignal app using TensorFlow Lite, Random Forest, and Neural Networks for health prediction. Implemented data preprocessing with CLAHE and transfer learning techniques."
           },
           "Swift": {
             "description": "Expert iOS developer with 4+ published App Store applications. Developed BillBro (500+ downloads) with SwiftUI, SwiftData, OCR integration, and push notifications. Created ArchCalculator for structural calculations, DogMitch with Firebase integration, and Brantas River game using SceneKit, GameplayKit, and Core Motion. Proficient in WidgetKit, PDFKit, Core Haptics, and Apple ecosystem integration."

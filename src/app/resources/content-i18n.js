@@ -7,7 +7,7 @@ const createI18nContent = (t) => {
         },
         role:      t("person.role"),
         avatar:    '/images/avatar.jpg',
-        location:  'Asia/Jakarta',        // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+        location:  'UTC',        // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
         languages: ['English', 'Bahasa']  // optional: Leave the array empty if you don't want to display languages
     }
 
@@ -139,10 +139,10 @@ const createI18nContent = (t) => {
                     ]
                 },
                 {
-                    company: 'Universitas Ciputra Surabaya',
-                    timeframe: t("about.work.experiences.Universitas Ciputra Surabaya.timeframe"),
-                    role: t("about.work.experiences.Universitas Ciputra Surabaya.role"),
-                    achievements: t("about.work.experiences.Universitas Ciputra Surabaya.achievements").split(";"),
+                    company: 'Universitas Ciputra',
+                    timeframe: t("about.work.experiences.Universitas Ciputra.timeframe"),
+                    role: t("about.work.experiences.Universitas Ciputra.role"),
+                    achievements: t("about.work.experiences.Universitas Ciputra.achievements").split(";"),
                     images: [ ]
                 }
             ]
@@ -152,8 +152,8 @@ const createI18nContent = (t) => {
             title: 'Studies',
             institutions: [
                 {
-                    name: 'Universitas Ciputra Surabaya',
-                    description: <>{t(`about.studies.institutions.Universitas Ciputra Surabaya.description`)}</>,
+                    name: 'Universitas Ciputra',
+                    description: <>{t(`about.studies.institutions.Universitas Ciputra.description`)}</>,
                 }
             ]
         },

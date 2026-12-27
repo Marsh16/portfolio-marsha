@@ -3,7 +3,6 @@ import {
   Button,
   Flex,
   Heading,
-  Icon,
   IconButton,
   SmartImage,
   SmartLink,
@@ -68,7 +67,7 @@ export default function About({
     {
       title: about.work.title,
       display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
+      items: [],
     },
     {
       title: about.openSource.title,
@@ -110,10 +109,6 @@ export default function About({
             sameAs: social
               .filter((item) => item.link && !item.link.startsWith("mailto:")) // Filter out empty links and email links
               .map((item) => item.link),
-            worksFor: {
-              "@type": "Organization",
-              name: about.work.experiences[0].company || "",
-            },
           }),
         }}
       />
@@ -142,10 +137,6 @@ export default function About({
             alignItems="center"
           >
             <Avatar src={person.avatar} size="xl" />
-            <Flex gap="8" alignItems="center">
-              <Icon onBackground="accent-weak" name="globe" />
-              {person.location}
-            </Flex>
             {person.languages.length > 0 && (
               <Flex wrap gap="8">
                 {person.languages.map((language, index) => (
@@ -174,7 +165,7 @@ export default function About({
           >
             <Heading
               className={styles.textAlign}
-              variant="display-strong-xl"
+              variant="display-strong-l"
             >
               {person.name}
             </Heading>
@@ -226,7 +217,7 @@ export default function About({
               <Heading
                 as="h2"
                 id={about.work.title}
-                variant="display-strong-s"
+                variant="heading-strong-xl"
                 marginBottom="m"
               >
                 {about.work.title}
@@ -237,77 +228,38 @@ export default function About({
                 gap="l"
                 marginBottom="40"
               >
-                {about.work.experiences.map((experience, index) => (
-                  <Flex
-                    key={`${experience.company}-${experience.role}-${index}`}
-                    fillWidth
-                    direction="column"
-                  >
-                    <Flex
-                      fillWidth
-                      justifyContent="space-between"
-                      alignItems="flex-end"
-                      marginBottom="4"
-                    >
-                      <Text
-                        id={experience.company}
-                        variant="heading-strong-l"
-                      >
-                        {experience.company}
-                      </Text>
-                      <Text
-                        variant="heading-default-xs"
-                        onBackground="neutral-weak"
-                      >
+                {about.work.experiences.map((experience) => (
+                  <Flex key={`${experience.role}-${experience.timeframe}`} fillWidth direction="column" gap="4">
+                    <Flex fillWidth justifyContent="space-between" alignItems="baseline" gap="16">
+                      <Text variant="heading-strong-m">{experience.role}</Text>
+                      <Text variant="body-default-s" onBackground="neutral-weak" style={{ whiteSpace: "nowrap" }}>
                         {experience.timeframe}
                       </Text>
                     </Flex>
-                    <Text
-                      variant="body-default-s"
-                      onBackground="brand-weak"
-                      marginBottom="m"
-                    >
-                      {experience.role}
-                    </Text>
-                    <Flex as="ul" direction="column" gap="16">
-                      {experience.achievements.map(
-                        (achievement: string, index: any) => (
-                          <Text
-                            as="li"
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        )
-                      )}
-                    </Flex>
+                    {experience.company && (
+                      <Text variant="body-default-s" onBackground="brand-weak">
+                        {experience.company}
+                      </Text>
+                    )}
+                    {experience.achievements.map((achievement: string) => (
+                      <Text key={achievement} variant="body-default-m" onBackground="neutral-medium">
+                        {achievement}
+                      </Text>
+                    ))}
                     {experience.images.length > 0 && (
-                      <Flex
-                        fillWidth
-                        paddingTop="m"
-                        paddingLeft="40"
-                        wrap
-                      >
-                        {experience.images.map((image, index) => (
-                          <Flex
-                            key={index}
-                            border="neutral-medium"
-                            borderStyle="solid-1"
+                      <div className={styles.photos}>
+                        {experience.images.map((image) => (
+                          <SmartImage
+                            key={image.src}
+                            enlarge
                             radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <SmartImage
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Flex>
+                            aspectRatio="4 / 3"
+                            sizes="160px"
+                            alt={image.alt}
+                            src={image.src}
+                          />
                         ))}
-                      </Flex>
+                      </div>
                     )}
                   </Flex>
                 ))}
@@ -320,7 +272,7 @@ export default function About({
               <Heading
                 as="h2"
                 id={about.openSource.title}
-                variant="display-strong-s"
+                variant="heading-strong-xl"
                 marginBottom="m"
               >
                 {about.openSource.title}
@@ -328,10 +280,10 @@ export default function About({
               <Flex direction="column" fillWidth gap="l" marginBottom="40">
                 {about.openSource.items.map((item) => (
                   <Flex key={item.title} id={item.title} fillWidth gap="4" direction="column">
-                    <SmartLink href={item.link} suffixIcon="arrowUpRight" style={{ margin: "0", width: "fit-content" }}>
-                      <Text variant="heading-strong-l">{item.title}</Text>
+                    <SmartLink href={item.link} suffixIcon="arrowUpRight" style={{ margin: "0", padding: "0", width: "fit-content" }}>
+                      <Text variant="heading-strong-m">{item.title}</Text>
                     </SmartLink>
-                    <Text variant="body-default-m">{item.description}</Text>
+                    <Text variant="body-default-m" onBackground="neutral-medium">{item.description}</Text>
                   </Flex>
                 ))}
               </Flex>
@@ -343,7 +295,7 @@ export default function About({
               <Heading
                 as="h2"
                 id={about.studies.title}
-                variant="display-strong-s"
+                variant="heading-strong-xl"
                 marginBottom="m"
               >
                 {about.studies.title}
@@ -361,12 +313,12 @@ export default function About({
                     gap="4"
                     direction="column"
                   >
-                    <Text id={institution.name} variant="heading-strong-l">
+                    <Text id={institution.name} variant="heading-strong-m">
                       {institution.name}
                     </Text>
                     <Text
-                      variant="heading-default-xs"
-                      onBackground="neutral-weak"
+                      variant="body-default-m"
+                      onBackground="neutral-medium"
                     >
                       {institution.description}
                     </Text>
@@ -381,7 +333,7 @@ export default function About({
               <Heading
                 as="h2"
                 id={about.certifications.title}
-                variant="display-strong-s"
+                variant="heading-strong-xl"
                 marginBottom="m"
               >
                 {about.certifications.title}
@@ -392,24 +344,16 @@ export default function About({
                 gap="l"
                 marginBottom="40"
               >
-                {about.certifications.items.map((certification, index) => (
-                  <Flex
-                    key={`${certification.title}-${index}`}
-                    fillWidth
-                    gap="4"
-                    direction="column"
-                  >
-                    <Text
-                      id={certification.title}
-                      variant="heading-strong-m"
-                    >
-                      {certification.title}
-                    </Text>
-                    <Text
-                      variant="body-default-s"
-                      onBackground="neutral-weak"
-                    >
-                      {certification.issuer} · {certification.issued}
+                {about.certifications.items.map((certification) => (
+                  <Flex key={certification.title} fillWidth direction="column" gap="4">
+                    <Flex fillWidth justifyContent="space-between" alignItems="baseline" gap="16">
+                      <Text variant="heading-strong-m">{certification.title}</Text>
+                      <Text variant="body-default-s" onBackground="neutral-weak" style={{ whiteSpace: "nowrap" }}>
+                        {certification.issued}
+                      </Text>
+                    </Flex>
+                    <Text variant="body-default-s" onBackground="neutral-weak">
+                      {certification.issuer}
                     </Text>
                   </Flex>
                 ))}
@@ -422,7 +366,7 @@ export default function About({
               <Heading
                 as="h2"
                 id={about.technical.title}
-                variant="display-strong-s"
+                variant="heading-strong-xl"
                 marginBottom="m"
               >
                 {about.technical.title}

@@ -15,7 +15,7 @@
         "description": "Temui {name}, {role} dari {location}",
         "intro": {
             "title": "Pendahuluan",
-            "description": "Marsha adalah seorang pengembang teknologi yang berbasis di Surabaya yang bersemangat untuk berkontribusi dengan keterampilan dan antusiasme untuk peran yang menantang di mana saya dapat lebih lanjut mengeksplorasi teknologi mutakhir dalam pengembangan teknologi, dengan fokus pada peningkatan pengalaman pengguna dan menciptakan solusi teknologi yang berdampak."
+            "description": "Marsha adalah seorang pengembang teknologi yang bersemangat untuk berkontribusi dengan keterampilan dan antusiasme untuk peran yang menantang di mana saya dapat lebih lanjut mengeksplorasi teknologi mutakhir dalam pengembangan teknologi, dengan fokus pada peningkatan pengalaman pengguna dan menciptakan solusi teknologi yang berdampak."
         },
         "work": {
             "title": "Pengalaman Kerja",
@@ -45,7 +45,7 @@
                     "role": "Asisten Mahasiswa - Asisten Modul Bebras",
                     "achievements": "Bekerja sebagai Asisten Mahasiswa untuk Bebras. Membantu dosen dalam modul pembelajaran tentang 'Teknologi Informasi dan Komputer'"
                 }, 
-                "Universitas Ciputra Surabaya": {
+                "Universitas Ciputra": {
                     "timeframe": "Februari 2023 - Januari 2024",
                     "role": "Asisten Dosen Pemrograman",
                     "achievements": "Memberikan dukungan satu-satu kepada siswa, membantu mereka mengatasi tantangan dalam tugas pemrograman mereka."
@@ -55,7 +55,7 @@
         "studies": {
             "title": "Pendidikan",
             "institutions": {
-                "Universitas Ciputra Surabaya": {
+                "Universitas Ciputra": {
                     "description": "Mempelajari informatika."
                 }
             }
@@ -64,7 +64,7 @@
             "title": "Keterampilan Teknis",
             "skills": {
                 "Python": {
-                    "description": "Dapat mengimplementasikan Model Deep Learning dengan akurasi 99,5% dan publikasi di jurnal yang terindeks Sinta-4"
+                    "description": "Dapat mengimplementasikan Model Deep Learning dengan akurasi 99,5% dan publikasi di jurnal yang terindeks Sinta 3"
                 },
                 "Swift": {
                     "description": "Memimpin dan merilis 2 aplikasi iOS ke AppStore, termasuk BillBro yang telah mencapai 100 unduhan dengan peringkat 5 bintang"
