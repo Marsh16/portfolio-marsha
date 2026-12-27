@@ -28,7 +28,7 @@ export function Posts({ range, locale }: PostsProps) {
                     Articles & Insights
                 </Heading>
                 <Text variant="body-default-l" onBackground="neutral-weak">
-                    Technical articles, tutorials, and insights from my development journey
+                    Notes from building apps with AI
                 </Text>
             </Flex>
             {displayedPosts.map((post) => (

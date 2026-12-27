@@ -1,5 +1,3 @@
-import messages from "../../../messages/en.json";
-
 const createContent = () => {
   const person = {
     firstName: "Marsha Alexis",
@@ -29,20 +27,25 @@ const createContent = () => {
       icon: "email",
       link: "mailto:marshaalexis16@gmail.com",
     },
+    {
+      name: "Medium",
+      icon: "book",
+      link: "https://medium.com/@marshaalexis16",
+    },
   ];
 
   const home = {
     label: "Home",
     title: `${person.name}'s Portfolio`,
-    description: `Portfolio website showcasing my work as a ${person.role}`,
-    headline: <>Software Engineer focused on AI, iOS, and Scalable Tech Solutions</>,
-    subline: <>Hi, I&apos;m Marsha — a Software Engineer passionate about building intelligent systems and user-centric apps. Currently a Software Engineer with real-world experience in AI, iOS, and full-stack development.</>,
+    description: "Marsha builds mobile apps, web apps and open source AI tools.",
+    headline: <>I build apps and AI tools that people actually use</>,
+    subline: <>I&apos;m Marsha, a software engineer in Surabaya. I work on client products at Techflouu, and make my own apps and open source tools.</>,
   };
 
   const about = {
     label: "About",
     title: "About Me",
-    description: `Meet ${person.name}, a Software Engineer from Surabaya, Indonesia`,
+    description: `Meet ${person.name}, a software engineer from Surabaya, Indonesia`,
     tableOfContent: {
       display: true,
       subItems: true,
@@ -57,7 +60,7 @@ const createContent = () => {
     intro: {
       display: true,
       title: "Introduction",
-      description: <>I am a Surabaya-based developer with a strong foundation in software engineering, specializing in artificial intelligence, iOS development, and backend systems. I&apos;m eager to join forward-thinking teams to create impactful, scalable, and human-centric tech solutions.</>,
+      description: <>I like taking an idea all the way to something people can open and use. I have four apps on the App Store, a published paper on computer vision, and a growing set of open source AI tools. By day I build web and mobile products for clients.</>,
     },
     work: {
       display: true,
@@ -65,87 +68,59 @@ const createContent = () => {
       experiences: [
         {
           company: "Techflouu",
-          timeframe: "October 2025 – Present",
+          timeframe: "August 2025 – Present",
           role: "Full Stack Engineer",
-          achievements: ["Creating end to end websites and applications using Nestjs with TypeORM using postgres as database and swagger ui for documentation, Reactjs with Nextjs, react native in expo for client projects"],
+          achievements: ["I build web and mobile products for clients from start to finish, with NestJS, Next.js, React Native and PostgreSQL. I joined as an intern and became full time in October 2025."],
           images: [],
         },
         {
-          company: "Techflouu",
-          timeframe: "August 2025 – October 2025",
-          role: "Full Stack Engineer Intern",
-          achievements: ["Creating end to end websites and applications using Nestjs with TypeORM using postgres as database and swagger ui for documentation, Reactjs with Nextjs, react native in expo for client projects"],
-          images: [],
-        },
-        {
-          company: "IBM Watsonx Project SkillsBuild x Universitas Ciputra",
+          company: "IBM SkillsBuild x Universitas Ciputra",
           timeframe: "February 2025 – September 2025",
-          role: "AI Developer (LLM & Computer Vision)",
-          achievements: ["In collaboration with Universitas Ciputra, developed and deployed an AI-powered platform (https://leafs-ai.vercel.app/) using IBM Watsonx Granite LLM. Implemented an image classification pipeline for leaf disease detection, and integrated a question-answering system using LLMs to provide contextual responses about detected diseases. The solution combines computer vision with large language models for enhanced user interaction and decision support."],
+          role: "AI Developer",
+          achievements: ["Built LeafsAI, which diagnoses mango leaf diseases from a photo and answers questions about them with IBM Watsonx."],
           images: [],
         },
         {
-          company: "Appstore Bootcamp",
-          timeframe: "March 2025 - August 2025",
+          company: "App Store Bootcamp",
+          timeframe: "March 2025 – August 2025",
           role: "iOS Developer",
-          achievements: ["Chosen as a participant in the prestigious App Store Bootcamp, where I evolved my app BillBro — a smart bill-splitting tool—from concept to market. The program sharpened my skills in product marketing, App Store optimization (ASO), user onboarding, and UI/UX design. I successfully launched BillBro with key features like auto-split, multi-currency support, and intuitive summaries, backed by feedback-driven iteration cycles."],
+          achievements: ["Improved BillBro with user feedback, better onboarding and App Store optimization."],
           images: [],
         },
         {
           company: "PT Salam Pacific Indonesia Lines",
-          timeframe: "February 2025 - August 2025",
-          role: "Artificial Intelligence Intern",
-          achievements: ["Delivered end-to-end AI solutions including OCR data extraction with Gemini API for Flutter car management app, built ML model for logistics lead time prediction, and developed auto-retraining image classification system. Learned Docker containerization. Created React/Next.js dashboards, implemented JWT authentication, and integrated LLMs for document Q&A and OCR validation."],
+          timeframe: "February 2025 – August 2025",
+          role: "AI Intern",
+          achievements: ["Built document scanning for a Flutter app, a model that predicts logistics lead times, and an image classifier that retrains itself."],
           images: [],
         },
         {
           company: "Apple Developer Academy @ UC",
-          timeframe: messages.about.work.experiences["Apple Developer Academy @ UC"].timeframe,
-          role: messages.about.work.experiences["Apple Developer Academy @ UC"].role,
-          achievements: messages.about.work.experiences["Apple Developer Academy @ UC"].achievements.split(";"),
+          timeframe: "March 2024 – December 2024",
+          role: "iOS Developer",
+          achievements: ["Led development of ArchCalculator and BillBro, and released both on the App Store."],
           images: [
             {
               src: "/images/projects/project-01/certificate-apple.jpeg",
-              alt: "Project",
+              alt: "Apple Developer Academy",
               width: 16,
               height: 9,
             },
             {
               src: "/images/projects/project-01/swift.png",
-              alt: "Swift Project",
+              alt: "BillBro on the App Store",
               width: 16,
               height: 9,
             },
             {
               src: "/images/projects/project-01/grad.jpeg",
-              alt: "Project",
+              alt: "Apple Developer Academy",
               width: 16,
               height: 9,
             },
             {
               src: "/images/projects/project-01/billbro.jpeg",
-              alt: "Project",
-              width: 16,
-              height: 9,
-            },
-          ],
-        },
-        {
-          company: "Teaching & Learning Innovation Center",
-          timeframe: messages.about.work.experiences["Teaching & Learning Innovation Center"].timeframe,
-          role: messages.about.work.experiences["Teaching & Learning Innovation Center"].role,
-          achievements: messages.about.work.experiences["Teaching & Learning Innovation Center"].achievements.split(";"),
-          images: [],
-        },
-        {
-          company: "Biro Bebras UC",
-          timeframe: messages.about.work.experiences["Biro Bebras UC"].timeframe,
-          role: messages.about.work.experiences["Biro Bebras UC"].role,
-          achievements: messages.about.work.experiences["Biro Bebras UC"].achievements.split(";"),
-          images: [
-            {
-              src: "/images/projects/project-01/experiences/bebras.png",
-              alt: "Project",
+              alt: "Apple Developer Academy",
               width: 16,
               height: 9,
             },
@@ -153,24 +128,36 @@ const createContent = () => {
         },
         {
           company: "Universitas Ciputra Surabaya",
-          timeframe: messages.about.work.experiences["Universitas Ciputra Surabaya"].timeframe,
-          role: messages.about.work.experiences["Universitas Ciputra Surabaya"].role,
-          achievements: messages.about.work.experiences["Universitas Ciputra Surabaya"].achievements.split(";"),
+          timeframe: "February 2023 – January 2024",
+          role: "Teaching and Research Assistant",
+          achievements: ["Taught programming and mobile development, helped create Bebras computational thinking modules, and built learning tools as an AI research intern."],
           images: [],
+        },
+      ],
+    },
+    openSource: {
+      display: true,
+      title: "Open Source",
+      items: [
+        {
+          title: "Panic Skills",
+          link: "https://github.com/Marsh16/pretty-odd-skills",
+          description: "14 Claude Code skills for video, design, websites and 3D printing. Install the pack, or fork it and make your own.",
+        },
+        {
+          title: "Skills Not Tragedies",
+          link: "https://github.com/Marsh16/skills-not-tragedies-app",
+          description: "A web app that puts the same ideas behind simple buttons, for people who do not use Claude Code.",
         },
       ],
     },
     studies: {
       display: true,
-      title: "Studies",
+      title: "Education",
       institutions: [
         {
           name: "Universitas Ciputra Surabaya",
-          description: (
-            <>
-              {messages.about.studies.institutions["Universitas Ciputra Surabaya"].description}
-            </>
-          ),
+          description: <>Informatics, GPA 3.85. Finished my thesis in the 7th semester and published research in a SINTA 4 journal.</>,
         },
       ],
     },
@@ -228,148 +215,32 @@ const createContent = () => {
     },
     technical: {
       display: true,
-      title: messages.about.technical.title,
+      title: "Skills",
       categories: {
-        "Programming Languages": [
-          {
-            title: "Python",
-            description: <>{messages.about.technical.categories["Programming Languages"].Python.description}</>,
-            images: [
-              {
-                src: "/images/projects/project-01/python.png",
-                alt: "Python Projects",
-                width: 16,
-                height: 9,
-              },
-            ],
-          },
-          {
-            title: "Swift",
-            description: <>{messages.about.technical.categories["Programming Languages"].Swift.description}</>,
-            images: [
-              {
-                src: "/images/projects/project-01/swift.png",
-                alt: "Swift Projects",
-                width: 16,
-                height: 9,
-              },
-            ],
-          },
-          {
-            title: "JavaScript & TypeScript",
-            description: <>{messages.about.technical.categories["Programming Languages"]["JavaScript & TypeScript"].description}</>,
-          },
-          {
-            title: "Dart & Flutter",
-            description: <>{messages.about.technical.categories["Programming Languages"]["Dart & Flutter"].description}</>,
-          },
-          {
-            title: "Go (Golang)",
-            description: <>{messages.about.technical.categories["Programming Languages"]["Go (Golang)"].description}</>,
-          },
-          {
-            title: "PHP",
-            description: <>{messages.about.technical.categories["Programming Languages"].PHP.description}</>,
-          },
-        ],
-        "AI & Machine Learning": [
-          {
-            title: "Deep Learning & Computer Vision",
-            description: <>{messages.about.technical.categories["AI & Machine Learning"]["Deep Learning & Computer Vision"].description}</>,
-          },
-          {
-            title: "Natural Language Processing & LLMs",
-            description: <>{messages.about.technical.categories["AI & Machine Learning"]["Natural Language Processing & LLMs"].description}</>,
-          },
-          {
-            title: "Machine Learning Operations",
-            description: <>{messages.about.technical.categories["AI & Machine Learning"]["Machine Learning Operations"].description}</>,
-          },
-          {
-            title: "AI Integration & APIs",
-            description: <>{messages.about.technical.categories["AI & Machine Learning"]["AI Integration & APIs"].description}</>,
-          },
-        ],
-        "Mobile Development": [
-          {
-            title: "iOS Development",
-            description: <>{messages.about.technical.categories["Mobile Development"]["iOS Development"].description}</>,
-          },
-          {
-            title: "Cross-Platform Development",
-            description: <>{messages.about.technical.categories["Mobile Development"]["Cross-Platform Development"].description}</>,
-          },
-          {
-            title: "Mobile Backend Integration",
-            description: <>{messages.about.technical.categories["Mobile Development"]["Mobile Backend Integration"].description}</>,
-          },
-        ],
-        "Web Development": [
-          {
-            title: "Frontend Frameworks",
-            description: <>{messages.about.technical.categories["Web Development"]["Frontend Frameworks"].description}</>,
-          },
-          {
-            title: "Backend Development",
-            description: <>{messages.about.technical.categories["Web Development"]["Backend Development"].description}</>,
-          },
-          {
-            title: "Styling & UI/UX",
-            description: <>{messages.about.technical.categories["Web Development"]["Styling & UI/UX"].description}</>,
-          },
-        ],
-        "Databases & Cloud": [
-          {
-            title: "Database Management",
-            description: <>{messages.about.technical.categories["Databases & Cloud"]["Database Management"].description}</>,
-          },
-          {
-            title: "Cloud Platforms & Deployment",
-            description: <>{messages.about.technical.categories["Databases & Cloud"]["Cloud Platforms & Deployment"].description}</>,
-          },
-          {
-            title: "Authentication & Security",
-            description: <>{messages.about.technical.categories["Databases & Cloud"]["Authentication & Security"].description}</>,
-          },
-        ],
-        "Specialized Technologies": [
-          {
-            title: "Workflow Automation",
-            description: <>{messages.about.technical.categories["Specialized Technologies"]["Workflow Automation"].description}</>,
-          },
-          {
-            title: "Payment Integration",
-            description: <>{messages.about.technical.categories["Specialized Technologies"]["Payment Integration"].description}</>,
-          },
-          {
-            title: "OCR & Document Processing",
-            description: <>{messages.about.technical.categories["Specialized Technologies"]["OCR & Document Processing"].description}</>,
-          },
-          {
-            title: "Game Development",
-            description: <>{messages.about.technical.categories["Specialized Technologies"]["Game Development"].description}</>,
-          },
-        ],
+        "Mobile": ["Swift", "SwiftUI", "React Native", "Expo", "Flutter"],
+        "Web": ["TypeScript", "React", "Next.js", "NestJS", "Node.js", "Laravel", "Go"],
+        "AI": ["Python", "TensorFlow", "Computer Vision", "Claude", "Gemini", "IBM Watsonx", "n8n"],
+        "Data & Cloud": ["PostgreSQL", "Supabase", "Firebase", "Docker", "Vercel", "Cloudflare"],
       },
     },
   };
 
   const work = {
-    label: messages.work.label,
-    title: messages.work.title,
-    description: messages.work.description,
+    label: "Work",
+    title: "Projects",
+    description: "Apps, tools and research I have built.",
   };
 
   const blog = {
-    label: messages.blog.label,
-    title: messages.blog.title,
-    description: messages.blog.description,
+    label: "Blog",
+    title: "Articles & Insights",
+    description: "Notes from building apps with AI.",
   };
 
   const achievements = {
-    label: messages.achievements.label,
-    title: messages.achievements.title,
-    description: messages.achievements.description,
+    label: "Achievements",
+    title: "Achievements",
+    description: "Certificates, competitions and published research.",
     categories: {
       "Certifications": [
         {
@@ -377,40 +248,40 @@ const createContent = () => {
           organization: "Certiprof",
           date: "2025-03-27",
           expiryDate: "2028-01-26",
-          description: "Professional certification in AI technologies, methodologies, and applications with industry standards validation.",
+          description: "Professional certificate in AI concepts and practice.",
           image: "/images/achievements/caipc-certificate.jpg",
           credentialId: "JLRKSDSHPSR-WWTTQHVCW-YQWSYDSBDB",
           credentialUrl: "https://www.credly.com/badges/fab4128e-1bd1-4434-8da7-66672841d004/public_url",
-          skills: ["Artificial Intelligence", "AI Professional Practices", "Machine Learning", "AI Ethics", "AI Implementation"]
+          skills: ["Artificial Intelligence", "AI Professional Practices", "Machine Learning"]
         },
         {
           title: "Apple Developer Academy Certificate",
           organization: "Apple Developer Academy @ UC",
           date: "2024-12-30",
-          description: "Intensive iOS development program. Developed and published BillBro app with 500+ downloads.",
+          description: "A ten-month iOS program where I led development of BillBro, now at 500+ downloads.",
           image: "/images/projects/project-01/certificate-apple.jpeg?w=3840&q=75",
           credentialUrl: "https://appledeveloperacademy.uc.ac.id/",
-          skills: ["Swift", "SwiftUI", "iOS Development", "App Store Optimization", "Product Design"]
+          skills: ["Swift", "SwiftUI", "iOS Development"]
         },
         {
           title: "Certified Programming",
           organization: "Badan Nasional Sertifikasi Profesi (BNSP)",
           date: "2024-12-01",
           expiryDate: "2027-12-01",
-          description: "National professional certification in programming covering software development, database management, and full-stack technologies.",
+          description: "National certificate covering software development, databases and testing.",
           image: "/images/achievements/bnsp-programming-certificate.jpeg",
           credentialId: "J6201.2514.6.0003766.2024",
           credentialUrl: "https://drive.google.com/file/d/1csfC7hoWF6fIlR8TJPVlR34wiMQvBUVv/view",
-          skills: ["MySQL", "Swift", "Back-End Web Development", "Computer Science", "Go", "Programming", "Databases", "REST", "Unit Testing", "OOP", "Front-End Development", "Debugging", "Attention to Detail"]
+          skills: ["MySQL", "Swift", "Back-End Web Development"]
         },
         {
           title: "IBM SkillsBuild",
           organization: "IBM SkillsBuild",
           date: "2025-08-08",
-          description: "AI and ML program covering IBM Watsonx, computer vision, and LLM integration. Built LeafsAI platform with 99.5% accuracy.",
+          description: "AI program where I built LeafsAI with IBM Watsonx.",
           image: "/images/achievements/ibm-skillsbuild.jpg",
           credentialUrl: "https://skillsbuild.org/",
-          skills: ["IBM Watsonx", "Machine Learning", "Computer Vision", "LLM Integration", "AI Development"]
+          skills: ["IBM Watsonx", "Machine Learning", "Computer Vision"]
         }
       ],
       "Courses & Training": [
@@ -418,9 +289,9 @@ const createContent = () => {
           title: "App Store Bootcamp",
           organization: "Apple Developer Academy",
           date: "2025-08-31",
-          description: "Intensive bootcamp on app marketing, ASO, user onboarding, and UI/UX design. Enhanced BillBro with improved user experience and market positioning.",
+          description: "App marketing, onboarding and design, applied to BillBro.",
           image: "/images/achievements/apple-logo.png",
-          skills: ["App Store Optimization", "Product Marketing", "UI/UX Design", "User Onboarding"]
+          skills: ["App Store Optimization", "Product Marketing", "UI/UX Design"]
         }
       ],
       "Competitions": [
@@ -428,17 +299,17 @@ const createContent = () => {
           title: "East Java Data Hackathon 2023",
           organization: "JCI East Java & JCI4TECH",
           date: "2023-09-24",
-          description: "Participated as a competitor in the East Java KIM Hackathon 2023 with the theme 'Igniting Innovation Together!' organized by JCI4TECH from September 22-24, 2023. Successfully completed the hackathon competition focused on data innovation and technology solutions.",
+          description: "Competed in a three-day hackathon on data and technology.",
           image: "/images/achievements/east-java-hackathon-2023.jpg",
-          skills: ["Hackathon", "Innovation", "Technology Solutions", "Team Collaboration"]
+          skills: ["Hackathon", "Innovation", "Technology Solutions"]
         },
         {
           title: "LO KREATIF 2023 - Lomba Nasional Kreativitas Mahasiswa",
           organization: "APTISI WIL VII Jawa Timur",
           date: "2023-11-14",
-          description: "Participated as UI/UX Design Category participant in the National Student Creativity Competition (LO KREATIF 2023) with the theme 'Building Synergy, Creativity and Innovation in Learning'. Organized by APTISI WIL VII East Java in Surabaya.",
+          description: "Competed in the UI/UX design category of a national student competition.",
           image: "/images/achievements/lo-kreatif-2023.png",
-          skills: ["UI/UX Design", "Creativity", "Innovation", "Design Thinking", "Student Competition"]
+          skills: ["UI/UX Design", "Creativity", "Innovation"]
         }
       ],
       "Awards & Recognition": [
@@ -446,7 +317,7 @@ const createContent = () => {
           title: "Full Score Achievement of Red Carpet Night 2022",
           organization: "School of Information Technology · Universitas Ciputra Surabaya",
           date: "2022-02-25",
-          description: "Achieved Full Score Award (4.0 GPA) from Red Carpet Night 2022. This event is held by the School of Information Technology Universitas Ciputra Surabaya on the 25th February 2022.",
+          description: "Awarded for a 4.0 GPA.",
           image: "/images/achievements/red-carpet-night-2022.jpg",
           skills: ["Academic Excellence", "Information Technology", "4.0 GPA"]
         }
@@ -456,9 +327,9 @@ const createContent = () => {
           title: "Implementation of DenseNet Architecture for Mango Leaf Disease Classification",
           organization: "SINTA-4 Indexed Journal",
           date: "2024-10-30",
-          description: "Published research paper achieving 99.5% accuracy in mango leaf disease classification using deep learning and transfer learning techniques.",
+          description: "A model that classifies mango leaf diseases with 99.5% accuracy.",
           credentialUrl: "https://jurnal.stts.edu/index.php/INSYST/article/view/401",
-          skills: ["Deep Learning", "Computer Vision", "Research", "Academic Writing", "DenseNet"]
+          skills: ["Deep Learning", "Computer Vision", "Research"]
         }
       ]
     }

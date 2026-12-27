@@ -1,0 +1,382 @@
+---
+title: "Building BillBot: Why I Chose Gemini Over Apple's Foundation Models"
+publishedAt: "2026-07-31"
+summary: "I built an AI assistant that manages bills by chat. Here is why it runs on Gemini, and what I learned about hallucinations, cost and mixed-language users."
+image: "/images/articles/billbot/cover.webp"
+tags: ["Swift", "AI", "Gemini"]
+readTime: "7 min read"
+---
+
+## Quick Recap
+
+In my previous article ([Exploring Apple’s On-Device Foundation Model](/blog/apple-foundation-model-ocr)), I tested Apple’s on-device Foundation Models for receipt OCR in BillBro. The results were impressive completely offline, private, and surprisingly accurate.
+
+But after that success, I wanted to push further: What about building a full conversational AI assistant?
+
+BillBot an AI that lets you manage bills by just talking to the app:
+
+- “Create a trip to Bali with Sarah, Mike, and Anna”
+- “Add a dinner bill for 150k, I paid, split equally”
+- “Who hasn’t paid yet?”
+- “Show me our biggest expenses”
+
+Sounds simple, right? Not quite. Here’s what I learned building it.
+
+## The Big Question: Foundation Models or Gemini?
+
+After seeing good results with Apple’s on-device model for receipt OCR, I considered using it for BillBot too. But I ended up choosing Gemini instead. Here’s my thinking:
+
+### Why I Chose Gemini for BillBot
+
+1. My users are Indonesian — Most BillBro users are in Indonesia. Gemini handles Indonesian really well. Foundation Models has more limited language support, which would be a problem.
+2. Device compatibility — Apple Intelligence only works on iPhone 15 Pro and newer with iOS 18.2+. My users have iPhone 11, 12, SE, XR… all over the place. I didn’t want to exclude that many people from a core feature.
+3. Simpler implementation — Using one universal API means one codebase, one set of tests, and consistent UX for everyone.
+
+Also, honestly? I wanted to experiment with how much an “agentic” chatbot would actually cost in production. If it turns out to be expensive, I’ll learn a lot about cost optimization. If it’s manageable, great!
+
+## Performance Face-Off: What I Observed
+
+Here’s how the two approaches compare based on my experience with BillBro:
+
+### Apple Foundation Models (Receipt OCR)
+
+- Use Case: One-shot extraction
+- Runs On: On-device (offline)
+- Cost: ✅ Free (no API)
+- Privacy: ✅ Fully local
+- Indonesian Language: ❌ Limited/not supported
+- Device Compatibility: ❌ iPhone 15 Pro+, iOS 18.2+ only
+- Availability: ❌ Requires Apple Intelligence
+
+### Google Gemini (BillBot Chat)
+
+- Use Case: Multi-turn conversations
+- Runs On: Cloud (internet needed)
+- Cost: ⚠️ Depends on usage
+- Privacy: ❌ Sends to server
+- Indonesian Language: ✅ Excellent support
+- Device Compatibility: ✅ Works on ANY iPhone
+- Availability: ✅ Universal API
+
+### My Decision: Use both strategically
+
+- Foundation Models → Receipt OCR (optional feature, great for supported devices)
+- Gemini → BillBot chat (core feature, needs to work for everyone)
+
+The key insight? Receipt OCR is a nice-to-have feature. If your device doesn’t support it, you can still manually enter bills. But BillBot is a core feature that should work for everyone, regardless of their device or language.
+
+## Building BillBot: The Real Architecture
+
+Here’s how it actually works in production:
+
+### The Flow
+
+1. User types message
+2. Pre-filter off-topic questions (saves API cost)
+3. Check if waiting for follow-up info (multi-turn state)
+4. Build system prompt with app context
+5. Call Gemini with function calling tools
+6. Tool call? Execute code : Return text
+7. Stream response word-by-word to UI
+
+### The Tools (Function Calling)
+
+I defined 4 custom tools that let Gemini actually do things:
+
+**1. create_trip** — Creates a new trip with participants
+
+**2. create_bill**— Adds a bill and splits it among people
+
+**3. analyze_spending** — Provides insights on who spent what
+
+**4. list_trips** — Fetches real trip data
+
+The last one is critical. Without it, the AI would hallucinate trip names instead of fetching real data.
+
+## The Tricky Parts
+
+### Problem 1: Multi-Turn Conversations
+
+Sometimes users forget to mention who paid:
+
+> User: “Add a dinner bill for 150000”
+>
+> BillBot: “Sure! Who paid for this?”
+>
+> User: “Sarah”
+>
+> BillBot: ✅ “Got it, creating bill paid by Sarah”
+
+I had to maintain pending state between messages to reconstruct the full bill data after getting follow-up information.
+
+### Problem 2: Hallucinations
+
+Early versions would invent participant names:
+
+> User: “Who’s in my trip?”
+>
+> BillBot (hallucinating): “Your trip has John, Emma, and Lisa”
+>
+> Actual participants: Sarah, Mike, Anna
+
+Fix: Force tool usage in the system prompt. I tell Gemini: “NEVER make up trip names, participant names, or amounts. ALWAYS use tools to get real data.”
+
+### Problem 3: Cost Control
+
+Gemini isn’t free, and I wanted to see how expensive an agentic chatbot would be in practice. During early testing, I noticed some cost spikes, which got me thinking about optimization.
+
+Solutions I implemented before launch:
+
+1. Pre-filtering — Block off-topic questions before hitting API
+2. Rate limiting — 5 messages/minute per user
+3. Abuse detection — Block spam and inappropriate use
+4. Proxy server — Batch requests, manage keys centrally
+
+I don’t have real cost data yet since I just launched. I’ll update with actual numbers once I see how users interact with it in production!
+
+### Problem 4: Multilingual Support
+
+My users write in mixed Indonesian + English:
+
+> User: “bikin trip ke Bali dengan Sarah and Mike”
+
+Fix: Tell Gemini to match the user’s language. Result:
+
+> BillBot: “Baik, saya sudah buat draft trip ‘ke Bali’ dengan 3 peserta:
+>
+> Sarah, Mike, dan Anda. Silakan review dan konfirmasi.”
+
+## Real-World Results
+
+BillBot just launched last week in beta, so I don’t have real usage data yet. I’m still fine-tuning the tool calling and overall behavior based on early feedback.
+
+### What I’m Monitoring
+
+Performance:
+
+- Response time (targeting under 2s with streaming)
+- Tool call accuracy (does it choose the right tool?)
+- Answer relevance (are responses actually helpful?)
+
+User Engagement:
+
+- How many users try BillBot
+- Repeat usage rate
+- Impact on support tickets
+
+Cost (The Main Experiment):
+
+This is what I’m most curious about. I built BillBot partly to answer: How much does an agentic chatbot actually cost in production?
+
+I’ve implemented:
+
+- Rate limiting (5 messages/min per user)
+- Abuse detection
+- Pre-filtering to block off-topic questions before they hit the API
+
+I’ll share real numbers once I have them. If costs are manageable, great! If they spike, I’ll document what I learn about optimization.
+
+Language Support:
+
+- English ✅
+- Indonesian ✅
+- Mixed code-switching ✅
+
+## Demo
+
+[Watch the demo on Medium](https://medium.com/@marshaalexis16/building-billbot-why-i-chose-gemini-over-apples-foundation-models-for-conversational-ai-f95565fc24dd).
+
+Conversation example:
+
+> User: “tambah bill dinner 75000”
+>
+> BillBot: “Baik! Siapa yang bayar bill ini?”
+>
+> User: “saya”
+>
+> BillBot: “Maaf, saya perlu nama asli dari daftar peserta.
+>
+> Pilih dari: Marsha, Jordan, Alex”
+>
+> User: “Marsha”
+>
+> BillBot: “✅ Bill ‘dinner’ Rp 75.000 sudah dibuat.
+>
+> Dibayar oleh Marsha. Konfirmasi?”
+
+## Lessons Learned
+
+### 1. Prompt Engineering Takes Time
+
+Bad prompt = unreliable AI. Good prompt = much better results.
+
+I spent about 2 weeks just refining the system prompt. It was worth the time investment.
+
+### 2. Always Validate AI Output
+
+I learned not to trust the AI completely with data integrity. Now I validate:
+
+- Participant names actually exist
+- Amounts are reasonable
+- IDs are valid UUIDs
+
+### 3. Streaming Improves the Experience
+
+Without streaming: User waits 2s, then sees the full response
+
+With streaming: Text appears gradually, feels much faster
+
+### 4. Abuse Detection Matters
+
+During development, some test users spammed the API. Rate limiting and abuse detection help prevent that from eating into costs.
+
+I’ll have actual savings numbers once I have production data!
+
+### 5. Choose Based on Your Use Case
+
+- Foundation Models → Great for one-shot extraction (like receipts)
+- Gemini → Better for multi-turn conversations (like BillBot)
+
+Every app has different needs!
+
+## Why Not Just Use Foundation Models for Everything?
+
+The privacy benefits are amazing. No API costs. Completely offline. But here’s what made it challenging for my use case:
+
+### The Main Considerations
+
+### 1. Language Support
+
+Most of my users are Indonesian. They chat in Bahasa, mix Indonesian with English, and use local slang. Gemini handles this really well. Foundation Models has more limited language support at the moment.
+
+### 2. Device Compatibility
+
+Apple Intelligence currently runs on:
+
+- iPhone 15 Pro and 15 Pro Max
+- iPhone 16 series
+- iPad with M1 or newer
+- Mac with Apple Silicon
+
+My actual user devices include:
+
+- iPhone 11, 12, 13, 14 (majority)
+- iPhone SE (2nd & 3rd gen)
+- Older iPads
+- Some still on iOS 16/17
+
+Using Foundation Models exclusively would mean excluding a large portion of my users.
+
+### 3. Development Complexity
+
+Building two separate experiences (one for Apple Intelligence, one for everyone else) would mean:
+
+- More testing scenarios
+- Larger potential bug surface
+- Different UX for different users
+- More code to maintain
+
+For my situation, Gemini’s universal compatibility made more sense.
+
+### Comparison at a Glance
+
+Privacy & Cost
+
+- Foundation Models: ✅ Private, ✅ Free, ✅ Offline
+- Gemini: ❌ Sends to server, ❌ Costs money, ❌ Requires internet
+
+Language & Compatibility
+
+- Foundation Models: ⚠️ Limited Indonesian, ❌ iPhone 15 Pro+ only
+- Gemini: ✅ Excellent Indonesian, ✅ Works on all devices, ✅ Single codebase
+
+### The Bottom Line
+
+For receipt OCR, Foundation Models works great because:
+
+- It’s an optional enhancement (users can still manually enter bills)
+- One-shot extraction doesn’t require ongoing conversation
+- Users with newer devices get a nice bonus feature
+
+For BillBot, Gemini made more sense because:
+
+- It’s a core feature I wanted everyone to access
+- Needs to work across different devices
+- Indonesian language support is important for my user base
+
+## What’s Next?
+
+### 1. Fine-Tuning Tool Calling
+
+BillBot is in beta, so I’m still improving:
+
+- Tool selection accuracy (making sure it picks the right tool every time)
+- Prompt refinements based on real user conversations
+- Edge case handling
+
+### 2. Action Execution
+
+Let BillBot modify data:
+
+- “Mark Sarah as paid”
+- “Send payment reminder to Mike”
+
+### 3. Proactive Insights
+
+Instead of waiting for questions:
+
+- “Your Paris trip ends tomorrow. Want to settle up?”
+- “You spend 40% more on weekends. FYI!”
+
+### 4. Voice Input Integration
+
+Already works (users tap mic icon), but could be smoother with:
+
+- Voice activity detection
+- Real-time streaming transcription
+
+### 5. Smart Widgets
+
+Bring BillBot intelligence to home screen (next article!)
+
+## Try It Yourself
+
+BillBro is available on the App Store: [https://apps.apple.com/us/app/billbro-split-bills-for-trips/id6737456189](https://apps.apple.com/us/app/billbro-split-bills-for-trips/id6737456189)
+
+Note: BillBot is currently in beta. If you try it and encounter any issues or have suggestions, I’d love to hear your feedback!
+
+## Final Thoughts
+
+Building AI features is about more than just picking an API. For me, it came down to:
+
+- Choosing what works best for my specific use case
+- Understanding my users’ needs (language, devices, expectations)
+- Designing tools that solve real problems
+- Handling edge cases thoughtfully
+- Managing costs responsibly
+- Creating a good user experience
+
+Apple Foundation Models are really impressive for privacy-first, offline features. But for conversational AI that needs to work across different devices and languages, sometimes a cloud API makes more practical sense.
+
+### What I learned
+
+- Use Foundation Models where they add value without excluding users (like receipt OCR)
+- Use Gemini where universal access and language support matter (like BillBot)
+- Consider your actual user base when choosing technologies
+- Build for the users you have, not just the ideal scenario
+
+I’m hopeful that future iOS versions will expand Foundation Models’ language support and device compatibility. Until then, using both approaches strategically works well for my needs.
+
+### Resources
+
+- Google Gemini API: [https://ai.google.dev/](https://ai.google.dev/)
+- Function Calling Docs: [https://ai.google.dev/gemini-api/docs/function-calling](https://ai.google.dev/gemini-api/docs/function-calling)
+- Previous Article: [Exploring Apple’s On-Device Foundation Model](/blog/apple-foundation-model-ocr)
+
+Building AI features in your apps? I’d love to hear about it! Connect on LinkedIn: [Marsha Alexis Likorawung](https://www.linkedin.com/in/marsha-alexis-likorawung-16b13a267/)
+
+Next up: “Making Widgets Smarter with AI”
+
+---
+
+*This article was originally published on [Medium](https://medium.com/@marshaalexis16/building-billbot-why-i-chose-gemini-over-apples-foundation-models-for-conversational-ai-f95565fc24dd).*

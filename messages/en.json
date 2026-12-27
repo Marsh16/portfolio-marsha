@@ -21,9 +21,9 @@
       "title": "Work Experience",
       "experiences": {
         "IBM Watsonx Project SkillsBuild x Universitas Ciputra": {
-            "timeframe": "February 2025 – August 2025",
-            "role": "AI Developer (LLM & Computer Vision)",
-            "achievements": "In collaboration with Universitas Ciputra, developed and deployed an AI-powered platform (https://leafs-ai.vercel.app/) using IBM Watsonx Granite LLM. Implemented an image classification pipeline for leaf disease detection, and integrated a question-answering system using LLMs to provide contextual responses about detected diseases. The solution combines computer vision with large language models for enhanced user interaction and decision support."
+          "timeframe": "February 2025 – August 2025",
+          "role": "AI Developer (LLM & Computer Vision)",
+          "achievements": "In collaboration with Universitas Ciputra, developed and deployed an AI-powered platform (https://leafs-ai.vercel.app/) using IBM Watsonx Granite LLM. Implemented an image classification pipeline for leaf disease detection, and integrated a question-answering system using LLMs to provide contextual responses about detected diseases. The solution combines computer vision with large language models for enhanced user interaction and decision support."
         },
         "Appstore Bootcamp": {
           "timeframe": "March 2025 - August 2025",
@@ -178,6 +178,6 @@
     "description": "A showcase of my professional certifications, course completions, competition results, and recognition awards"
   },
   "projectCard": {
-    "label": "Read Case Study"
+    "label": "Read more"
   }
 }

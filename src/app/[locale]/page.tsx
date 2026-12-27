@@ -124,10 +124,14 @@ export default function Home(
 					</Flex>
 				
 			</Flex>
-			<RevealFx translateY="16" delay={0.6}>
-				<Projects range={[1,1]} locale={locale}/>
-			</RevealFx>
-			<Projects range={[2]} locale={locale}/>
+			<Projects featured locale={locale}/>
+			<Button
+				href={`/${locale}/work`}
+				variant="tertiary"
+				size="m"
+				suffixIcon="chevronRight">
+				See all projects
+			</Button>
 		</Flex>
 	);
 }

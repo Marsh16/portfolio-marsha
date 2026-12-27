@@ -5,53 +5,67 @@ import { ProjectCard } from '@/components';
 import styles from './Projects.module.scss';
 
 interface ProjectsProps {
-    range?: [number, number?];
+    featured?: boolean;
     locale: string;
 }
 
-export function Projects({ range, locale }: ProjectsProps) {
+export function Projects({ featured, locale }: ProjectsProps) {
     let allProjects = getPosts(['src', 'app', '[locale]', 'work', 'projects', locale]);
 
     const sortedProjects = allProjects.sort((a, b) => {
-        return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+        return Number(b.metadata.featured) - Number(a.metadata.featured)
+            || new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
     });
 
-    const displayedProjects = range
-        ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
-        : sortedProjects;
+    if (featured) {
+        return (
+            <Flex fillWidth gap="xl" paddingX="l" direction="column">
+                {sortedProjects.filter((post) => post.metadata.featured).map((post) => (
+                    <ProjectCard
+                        key={post.slug}
+                        href={`work/${post.slug}`}
+                        images={post.metadata.images}
+                        title={post.metadata.title}
+                        description={post.metadata.summary}
+                        content={post.content}
+                        avatars={[]}/>
+                ))}
+            </Flex>
+        );
+    }
 
     // Group projects by technology category
-    const projectsByCategory = displayedProjects.reduce((acc, project) => {
+    const projectsByCategory = sortedProjects.reduce((acc, project) => {
         const category = project.metadata.tag || 'Other';
         if (!acc[category]) {
             acc[category] = [];
         }
         acc[category].push(project);
         return acc;
-    }, {} as Record<string, typeof displayedProjects>);
+    }, {} as Record<string, typeof sortedProjects>);
 
     // Define category order and styling
     const categoryOrder = [
+        'Open Source',
+        'Mobile Apps',
         'AI & Machine Learning',
-        'iOS Development',
-        'Full-Stack Development',
-        'React & Frontend',
+        'Web Apps',
         'Other'
     ];
 
     const categoryDescriptions = {
-        'AI & Machine Learning': 'Projects involving artificial intelligence, machine learning, computer vision, and LLM integration',
-        'iOS Development': 'Native iOS applications built with Swift, SwiftUI, and Apple frameworks',
-        'Full-Stack Development': 'End-to-end applications with frontend, backend, and database integration',
-        'React & Frontend': 'Modern web applications built with React, TypeScript, and frontend technologies',
-        'Other': 'Additional projects and experiments'
+        'Open Source': 'Free to use, fork and change',
+        'Mobile Apps': 'Apps and games for your phone',
+        'AI & Machine Learning': 'Computer vision, LLMs and research',
+        'Web Apps': 'Tools, shops and dashboards',
+        'Other': 'Experiments'
     };
 
     const categoryStyles = {
+        'Open Source': styles.reactCategory,
+        'Mobile Apps': styles.iosCategory,
         'AI & Machine Learning': styles.aiCategory,
-        'iOS Development': styles.iosCategory,
-        'Full-Stack Development': styles.fullstackCategory,
-        'React & Frontend': styles.reactCategory,
+        'Web Apps': styles.fullstackCategory,
         'Other': styles.otherCategory
     };
 
@@ -77,18 +91,19 @@ export function Projects({ range, locale }: ProjectsProps) {
                                 {categoryDescriptions[category as keyof typeof categoryDescriptions]}
                             </Text>
                         </div>
-                        <Flex direction="column" gap="l">
+                        <div className={styles.projectGrid}>
                             {projects.map((post) => (
                                 <ProjectCard
+                                    compact
                                     key={post.slug}
                                     href={`work/${post.slug}`}
                                     images={post.metadata.images}
                                     title={post.metadata.title}
                                     description={post.metadata.summary}
                                     content={post.content}
-                                    avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}/>
+                                    avatars={post.metadata.team?.length > 1 ? post.metadata.team.map((member) => ({ src: member.avatar })) : []}/>
                             ))}
-                        </Flex>
+                        </div>
                     </div>
                 );
             })}

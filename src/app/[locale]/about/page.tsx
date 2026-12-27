@@ -6,6 +6,7 @@ import {
   Icon,
   IconButton,
   SmartImage,
+  SmartLink,
   Tag,
   Text,
 } from "@/once-ui/components";
@@ -68,6 +69,11 @@ export default function About({
       title: about.work.title,
       display: about.work.display,
       items: about.work.experiences.map((experience) => experience.company),
+    },
+    {
+      title: about.openSource.title,
+      display: about.openSource.display,
+      items: about.openSource.items.map((item) => item.title),
     },
     {
       title: about.studies.title,
@@ -309,6 +315,29 @@ export default function About({
             </>
           )}
 
+          {about.openSource.display && (
+            <>
+              <Heading
+                as="h2"
+                id={about.openSource.title}
+                variant="display-strong-s"
+                marginBottom="m"
+              >
+                {about.openSource.title}
+              </Heading>
+              <Flex direction="column" fillWidth gap="l" marginBottom="40">
+                {about.openSource.items.map((item) => (
+                  <Flex key={item.title} id={item.title} fillWidth gap="4" direction="column">
+                    <SmartLink href={item.link} suffixIcon="arrowUpRight" style={{ margin: "0", width: "fit-content" }}>
+                      <Text variant="heading-strong-l">{item.title}</Text>
+                    </SmartLink>
+                    <Text variant="body-default-m">{item.description}</Text>
+                  </Flex>
+                ))}
+              </Flex>
+            </>
+          )}
+
           {about.studies.display && (
             <>
               <Heading
@@ -372,24 +401,15 @@ export default function About({
                   >
                     <Text
                       id={certification.title}
-                      variant="heading-strong-l"
+                      variant="heading-strong-m"
                     >
                       {certification.title}
-                    </Text>
-                    <Text
-                      variant="heading-default-xs"
-                      onBackground="neutral-weak"
-                    >
-                      {certification.issuer}
                     </Text>
                     <Text
                       variant="body-default-s"
                       onBackground="neutral-weak"
                     >
-                      Issued {certification.issued}
-                      {certification.expires
-                        ? ` · Expires ${certification.expires}`
-                        : ""}
+                      {certification.issuer} · {certification.issued}
                     </Text>
                   </Flex>
                 ))}
@@ -403,60 +423,21 @@ export default function About({
                 as="h2"
                 id={about.technical.title}
                 variant="display-strong-s"
-                marginBottom="40"
+                marginBottom="m"
               >
                 {about.technical.title}
               </Heading>
-              <Flex direction="column" fillWidth gap="xl">
-                {Object.entries(about.technical.categories || {}).map(([categoryName, skills]: [string, any[]]) => (
-                  <Flex key={categoryName} direction="column" fillWidth gap="l">
-                    <Heading
-                      as="h3"
-                      variant="heading-strong-l"
-                      marginBottom="m"
-                      onBackground="brand-strong"
-                    >
-                      {categoryName}
+              <Flex direction="column" fillWidth gap="l">
+                {Object.entries(about.technical.categories).map(([category, skills]: [string, string[]]) => (
+                  <Flex key={category} id={category} direction="column" fillWidth gap="12">
+                    <Heading as="h3" variant="heading-strong-m">
+                      {category}
                     </Heading>
-                    <Flex direction="column" fillWidth gap="l">
-                      {skills.map((skill, index) => (
-                        <Flex
-                          key={`${skill.title}-${index}`}
-                          fillWidth
-                          gap="4"
-                          direction="column"
-                          paddingLeft="m"
-                        >
-                          <Text variant="heading-strong-m">{skill.title}</Text>
-                          <Text
-                            variant="body-default-m"
-                            onBackground="neutral-weak"
-                          >
-                            {skill.description}
-                          </Text>
-                          {skill.images && skill.images.length > 0 && (
-                            <Flex fillWidth paddingTop="m" gap="12" wrap>
-                              {skill.images.map((image, index) => (
-                                <Flex
-                                  key={index}
-                                  border="neutral-medium"
-                                  borderStyle="solid-1"
-                                  radius="m"
-                                  minWidth={image.width}
-                                  height={image.height}
-                                >
-                                  <SmartImage
-                                    enlarge
-                                    radius="m"
-                                    sizes={image.width.toString()}
-                                    alt={image.alt}
-                                    src={image.src}
-                                  />
-                                </Flex>
-                              ))}
-                            </Flex>
-                          )}
-                        </Flex>
+                    <Flex fillWidth gap="8" wrap>
+                      {skills.map((skill) => (
+                        <Tag key={skill} size="l">
+                          {skill}
+                        </Tag>
                       ))}
                     </Flex>
                   </Flex>
